@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { CheckCircleIcon, DocumentTextIcon, PhoneIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon, DocumentTextIcon, PhoneIcon, EnvelopeIcon, HomeIcon } from "@heroicons/react/24/outline";
 import type { BusinessDocument } from "@shared/schema";
 import iconPath from "@assets/icon_2_1755142608095.png";
 import { useEffect, useState } from "react";
@@ -53,8 +53,19 @@ export default function ThankYouPage() {
             <div className="flex items-center space-x-3">
               <img src={iconPath} alt="selfmade" className="h-8" />
             </div>
-            <div className="text-sm text-muted-foreground">
-              Application Complete • Redirecting in {countdown}s
+            <div className="flex items-center space-x-4">
+              <div className="text-sm text-muted-foreground">
+                Application Complete • Redirecting in {countdown}s
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setLocation('/')}
+                className="text-primary hover:text-secondary"
+              >
+                <HomeIcon className="w-4 h-4 mr-1" />
+                Home
+              </Button>
             </div>
           </div>
         </div>
@@ -103,9 +114,20 @@ export default function ThankYouPage() {
             <p className="text-xl text-muted-foreground mb-2">
               Your supplier profile has been submitted successfully
             </p>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground mb-6">
               Our team will review your application and contact you within 2-3 business days
             </p>
+            <div className="flex flex-col items-center space-y-4">
+              <div className="text-sm text-muted-foreground bg-green-50 dark:bg-green-900/20 px-4 py-2 rounded-full">
+                Automatically redirecting to home page in {countdown} seconds
+              </div>
+              <Button 
+                onClick={() => setLocation('/')}
+                className="btn-primary px-6 py-2"
+              >
+                Return to Home Now
+              </Button>
+            </div>
           </div>
 
           {/* Application Summary */}
