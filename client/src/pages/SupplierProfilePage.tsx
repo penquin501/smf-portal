@@ -14,7 +14,7 @@ import { z } from "zod";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-import logoPath from "@assets/logo2_1755142608094.png";
+import iconPath from "@assets/icon_2_1755142608095.png";
 
 const profileFormSchema = insertSupplierProfileSchema.extend({
   consentId: z.string().min(1, "Consent ID is required")
@@ -93,7 +93,7 @@ export default function SupplierProfilePage() {
                 Back
               </Button>
               <div className="flex items-center space-x-3">
-                <img src={logoPath} alt="selfmade" className="h-8" />
+                <img src={iconPath} alt="selfmade" className="h-8" />
               </div>
             </div>
             <div className="text-sm text-muted-foreground">

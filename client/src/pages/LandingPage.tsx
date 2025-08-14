@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { BuildingOffice2Icon, CurrencyDollarIcon, ClockIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import logoPath from "@assets/logo2_1755142608094.png";
+import iconPath from "@assets/icon_2_1755142608095.png";
 
 export default function LandingPage() {
   const [, setLocation] = useLocation();
@@ -18,10 +19,10 @@ export default function LandingPage() {
         <div className="smf-container">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <img src={logoPath} alt="selfmade" className="h-8" />
+              <img src={iconPath} alt="selfmade" className="h-8" />
             </div>
-            <div className="text-sm text-muted-foreground">
-              Embedded Supply Chain Finance
+            <div className="flex items-center">
+              <img src={logoPath} alt="selfmade ESCF" className="h-6" />
             </div>
           </div>
         </div>
@@ -39,7 +40,7 @@ export default function LandingPage() {
           </p>
           <Button 
             onClick={handleRegister}
-            className="smf-button-primary text-lg px-8 py-4"
+            className="btn-primary text-lg px-8 py-4"
           >
             Register Now
           </Button>
@@ -59,7 +60,7 @@ export default function LandingPage() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="smf-card text-center">
+            <Card className="smf-card text-center card-hover">
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <CurrencyDollarIcon className="w-6 h-6 text-primary" />
@@ -73,7 +74,7 @@ export default function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="smf-card text-center">
+            <Card className="smf-card text-center card-hover">
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <ClockIcon className="w-6 h-6 text-primary" />
@@ -87,7 +88,7 @@ export default function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="smf-card text-center">
+            <Card className="smf-card text-center card-hover">
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <BuildingOffice2Icon className="w-6 h-6 text-primary" />
@@ -101,7 +102,7 @@ export default function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="smf-card text-center">
+            <Card className="smf-card text-center card-hover">
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <ShieldCheckIcon className="w-6 h-6 text-primary" />

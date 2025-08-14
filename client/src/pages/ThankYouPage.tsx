@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { CheckCircleIcon, DocumentTextIcon, PhoneIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import type { BusinessDocument } from "@shared/schema";
-import logoPath from "@assets/logo2_1755142608094.png";
+import iconPath from "@assets/icon_2_1755142608095.png";
 
 export default function ThankYouPage() {
   const { profileId } = useParams<{ profileId: string }>();
@@ -34,7 +34,7 @@ export default function ThankYouPage() {
         <div className="smf-container">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <img src={logoPath} alt="selfmade" className="h-8" />
+              <img src={iconPath} alt="selfmade" className="h-8" />
             </div>
             <div className="text-sm text-muted-foreground">
               Application Complete

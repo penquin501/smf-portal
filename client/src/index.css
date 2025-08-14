@@ -9,24 +9,24 @@
   --card-foreground: hsl(210 25% 7.8431%);
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(210 25% 7.8431%);
-  --primary: hsl(185 85% 45%);
+  --primary: hsl(220 100% 20%);
   --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(155 70% 55%);
+  --secondary: hsl(155 70% 40%);
   --secondary-foreground: hsl(0 0% 100%);
   --muted: hsl(240 1.9608% 90%);
   --muted-foreground: hsl(210 25% 7.8431%);
-  --accent: hsl(190 80% 60%);
+  --accent: hsl(155 60% 50%);
   --accent-foreground: hsl(0 0% 100%);
   --destructive: hsl(356.3033 90.5579% 54.3137%);
   --destructive-foreground: hsl(0 0% 100%);
   --border: hsl(201.4286 30.4348% 90.9804%);
   --input: hsl(200 23.0769% 97.4510%);
-  --ring: hsl(185 85% 45%);
-  --chart-1: hsl(185 85% 45%);
-  --chart-2: hsl(155 70% 55%);
-  --chart-3: hsl(190 80% 60%);
-  --chart-4: hsl(170 65% 50%);
-  --chart-5: hsl(200 75% 55%);
+  --ring: hsl(220 100% 20%);
+  --chart-1: hsl(220 100% 20%);
+  --chart-2: hsl(155 70% 40%);
+  --chart-3: hsl(155 60% 50%);
+  --chart-4: hsl(200 80% 30%);
+  --chart-5: hsl(180 60% 35%);
   --sidebar: hsl(180 6.6667% 97.0588%);
   --sidebar-foreground: hsl(210 25% 7.8431%);
   --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
@@ -59,7 +59,7 @@
   --card-foreground: hsl(0 0% 85.0980%);
   --popover: hsl(0 0% 0%);
   --popover-foreground: hsl(200 6.6667% 91.1765%);
-  --primary: hsl(185 85% 45%);
+  --primary: hsl(220 100% 20%);
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(195.0000 15.3846% 94.9020%);
   --secondary-foreground: hsl(210 25% 7.8431%);
@@ -116,6 +116,42 @@
 
 a {
   text-decoration: none !important;
+}
+
+/* Minimalist Button Styles - No white on hover/click */
+.btn-primary {
+  background: hsl(220 100% 20%);
+  color: white;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: hsl(155 70% 40%) !important;
+  color: white !important;
+}
+
+.btn-primary:active,
+.btn-primary:focus {
+  background: hsl(200 80% 30%) !important;
+  color: white !important;
+}
+
+/* Card hover effects */
+.card-hover:hover {
+  border-color: hsl(155 60% 50%);
+  box-shadow: 0 4px 20px hsl(155 60% 50% / 0.1);
+}
+
+/* Link hover - never white */
+a:hover {
+  color: hsl(155 70% 40%) !important;
+}
+
+/* Button variants */
+button:hover:not(.btn-primary) {
+  background: hsl(155 60% 50%) !important;
+  color: white !important;
 }
 
 /* SMF Brand Typography */
