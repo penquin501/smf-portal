@@ -1,6 +1,6 @@
 # Overview
 
-This is a supply chain finance application that provides embedded financing solutions for businesses. The system implements a comprehensive KYC (Know Your Customer) and loan application process with multi-step forms, document management, risk assessment, and file storage capabilities. Built as a full-stack web application, it enables companies to apply for supplier financing through a streamlined digital workflow.
+This is an SMF-branded ESCF (Embedded Supply Chain Finance) portal providing a simplified supplier registration system. The application has been completely rebuilt from a complex loan application system into a focused 5-page workflow: landing page with SMF branding, PDPA/DPA consent forms, supplier profile application, business document upload (18 document types), and thank you confirmation page. Built as a full-stack web application with modern React frontend and Express backend.
 
 # User Preferences
 
@@ -24,19 +24,19 @@ Preferred communication style: Simple, everyday language.
 - **Database**: PostgreSQL with Drizzle ORM for type-safe database operations and schema management
 - **Development**: Hot module replacement in development with Vite middleware integration
 
-## Multi-Step Application Flow
-The application implements a 5-step loan application process:
-1. **Company Information**: KYC data collection and company registration
-2. **Financial Data**: Banking information, financial statements, and credit lines
-3. **Buyer Relations**: Customer relationships and invoice management
-4. **Documents**: Required document uploads with validation
-5. **Review & Submit**: Final review and application submission
+## SMF ESCF Portal Workflow
+The application implements a simplified 5-page supplier registration workflow:
+1. **Landing Page**: SMF-branded homepage with registration call-to-action and feature overview
+2. **Consent Forms**: PDPA and DPA acceptance with detailed terms and conditions
+3. **Supplier Profile**: Comprehensive business information form (company details, contact info, business data)
+4. **Business Documents**: Upload interface for 18 business document types (4 required, 14 optional)
+5. **Thank You Page**: Application summary, next steps, and contact information
 
 ## Data Storage Solutions
-- **Primary Database**: PostgreSQL hosted on Neon with connection pooling
-- **ORM**: Drizzle for schema definition, migrations, and type-safe queries
-- **File Storage**: Google Cloud Storage for document and file management
-- **Schema Management**: Centralized schema definitions in `/shared/schema.ts` with Zod validation
+- **In-Memory Storage**: MemStorage implementation for development and prototyping
+- **File Storage**: Google Cloud Storage with object storage service integration
+- **Schema Management**: Simplified schema with Consent, SupplierProfile, and BusinessDocument entities in `/shared/schema.ts` with Zod validation
+- **Object Storage**: Pre-configured with default bucket and public/private directories
 
 ## File Management & Storage
 - **Object Storage**: Google Cloud Storage with Replit sidecar integration for authentication
@@ -44,10 +44,11 @@ The application implements a 5-step loan application process:
 - **Access Control**: Custom ACL (Access Control List) system for fine-grained file permissions
 - **File Types**: Support for certificates, licenses, financial statements, tax documents, and contracts
 
-## Risk Assessment System
-- **Automated Scoring**: Risk assessment algorithms based on financial data, company information, and document completeness
-- **Risk Grading**: Multi-tier risk classification system
-- **Real-time Updates**: Dynamic risk score calculation as application data is updated
+## SMF Branding & Design
+- **Brand Colors**: SMF blue primary color (hsl(210 100% 50%)) with professional styling
+- **Typography**: Inter font family with custom SMF brand classes
+- **Components**: Styled progress indicators, document upload cards, and branded UI elements
+- **Layout**: Responsive design with consistent SMF header, footer, and navigation
 
 # External Dependencies
 
