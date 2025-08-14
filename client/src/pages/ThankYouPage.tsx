@@ -6,10 +6,12 @@ import { apiRequest } from "@/lib/queryClient";
 import { CheckCircleIcon, DocumentTextIcon, PhoneIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import type { BusinessDocument } from "@shared/schema";
 import iconPath from "@assets/icon_2_1755142608095.png";
+import { useEffect, useState } from "react";
 
 export default function ThankYouPage() {
   const { profileId } = useParams<{ profileId: string }>();
   const [, setLocation] = useLocation();
+  const [countdown, setCountdown] = useState(5);
 
   const { data: profile } = useQuery({
     queryKey: ['/api/supplier-profiles', profileId],
@@ -25,6 +27,21 @@ export default function ThankYouPage() {
   const requiredDocuments = documents?.filter((doc: BusinessDocument) => doc.isRequired) || [];
   const requiredUploadedCount = requiredDocuments.filter((doc: BusinessDocument) => doc.isUploaded).length;
 
+  // 5-second countdown timer to redirect to landing page
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setTimeout(() => {
+        if (countdown === 1) {
+          setLocation('/');
+        } else {
+          setCountdown(countdown - 1);
+        }
+      }, 1000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [countdown, setLocation]);
+
 
 
   return (
@@ -37,7 +54,7 @@ export default function ThankYouPage() {
               <img src={iconPath} alt="selfmade" className="h-8" />
             </div>
             <div className="text-sm text-muted-foreground">
-              Application Complete
+              Application Complete • Redirecting in {countdown}s
             </div>
           </div>
         </div>
