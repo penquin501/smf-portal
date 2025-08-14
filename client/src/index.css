@@ -108,3 +108,81 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* SMF Brand Colors - Updated primary to brand blue */
+:root {
+  --primary: hsl(210 100% 50%); /* SMF Brand Blue */
+}
+
+.dark {
+  --primary: hsl(210 100% 50%);
+}
+
+/* SMF Brand Typography */
+.smf-title {
+  @apply text-4xl font-bold tracking-tight text-primary;
+}
+
+.smf-subtitle {
+  @apply text-lg text-muted-foreground;
+}
+
+/* SMF Brand Components */
+.smf-card {
+  @apply bg-card border border-border rounded-xl shadow-sm p-6;
+}
+
+.smf-button-primary {
+  @apply bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg transition-colors;
+}
+
+.smf-button-primary:hover {
+  background-color: hsl(210 100% 45%);
+}
+
+/* Progress indicator */
+.progress-step {
+  @apply w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all;
+}
+
+.progress-step.active {
+  @apply bg-primary border-primary text-primary-foreground;
+}
+
+.progress-step.completed {
+  @apply bg-green-500 border-green-500 text-white;
+}
+
+.progress-step.pending {
+  @apply border-muted bg-muted text-muted-foreground;
+}
+
+/* SMF Layout */
+.smf-container {
+  @apply max-w-4xl mx-auto px-4 py-8;
+}
+
+.smf-header {
+  @apply border-b border-border pb-6 mb-8;
+}
+
+/* Document upload styles */
+.document-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+.document-card {
+  @apply border border-border rounded-lg p-4 transition-colors;
+}
+
+.document-card:hover {
+  border-color: hsl(210 100% 60%);
+}
+
+.document-card.uploaded {
+  @apply border-green-500 bg-green-50 dark:bg-green-950;
+}
+
+.document-card.required {
+  @apply border-orange-400 bg-orange-50 dark:bg-orange-950;
+}

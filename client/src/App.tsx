@@ -3,17 +3,21 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import HomePage from "@/pages/HomePage";
-import ApplicationPage from "@/pages/ApplicationPage";
-import DashboardPage from "@/pages/DashboardPage";
+import LandingPage from "@/pages/LandingPage";
+import ConsentPage from "@/pages/ConsentPage";
+import SupplierProfilePage from "@/pages/SupplierProfilePage";
+import BusinessDocumentsPage from "@/pages/BusinessDocumentsPage";
+import ThankYouPage from "@/pages/ThankYouPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={HomePage} />
-      <Route path="/application/:id?" component={ApplicationPage} />
-      <Route path="/dashboard" component={DashboardPage} />
+      <Route path="/" component={LandingPage} />
+      <Route path="/consent/:id?" component={ConsentPage} />
+      <Route path="/profile/:consentId" component={SupplierProfilePage} />
+      <Route path="/documents/:profileId" component={BusinessDocumentsPage} />
+      <Route path="/thank-you/:profileId" component={ThankYouPage} />
       <Route component={NotFound} />
     </Switch>
   );
