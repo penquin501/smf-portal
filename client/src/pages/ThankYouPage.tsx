@@ -24,9 +24,7 @@ export default function ThankYouPage() {
   const requiredDocuments = documents?.filter((doc: BusinessDocument) => doc.isRequired) || [];
   const requiredUploadedCount = requiredDocuments.filter((doc: BusinessDocument) => doc.isUploaded).length;
 
-  const handleStartOver = () => {
-    setLocation("/");
-  };
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
@@ -230,16 +228,20 @@ export default function ThankYouPage() {
             </CardContent>
           </Card>
 
-          {/* Action Button */}
-          <div className="text-center">
-            <Button 
-              onClick={handleStartOver}
-              variant="outline"
-              className="px-8 py-3"
-            >
-              Submit Another Application
-            </Button>
-          </div>
+          {/* Reference Number */}
+          <Card className="smf-card text-center">
+            <CardHeader>
+              <CardTitle>Application Reference</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-mono font-bold text-primary mb-2">
+                SMF-{profileId?.slice(-8).toUpperCase()}
+              </div>
+              <p className="text-muted-foreground">
+                Please save this reference number for your records
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
 
