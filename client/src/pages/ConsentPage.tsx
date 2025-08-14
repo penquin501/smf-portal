@@ -7,6 +7,7 @@ import { useLocation } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { CheckIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
+import logoPath from "@assets/logo2_1755142608094.png";
 
 export default function ConsentPage() {
   const [, setLocation] = useLocation();
@@ -63,10 +64,7 @@ export default function ConsentPage() {
                 Back
               </Button>
               <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">S</span>
-                </div>
-                <span className="text-xl font-bold text-primary">SMF</span>
+                <img src={logoPath} alt="selfmade" className="h-8" />
               </div>
             </div>
             <div className="text-sm text-muted-foreground">

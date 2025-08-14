@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { CheckCircleIcon, DocumentTextIcon, PhoneIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import type { BusinessDocument } from "@shared/schema";
+import logoPath from "@assets/logo2_1755142608094.png";
 
 export default function ThankYouPage() {
   const { profileId } = useParams<{ profileId: string }>();
@@ -33,10 +34,7 @@ export default function ThankYouPage() {
         <div className="smf-container">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">S</span>
-              </div>
-              <span className="text-xl font-bold text-primary">SMF</span>
+              <img src={logoPath} alt="selfmade" className="h-8" />
             </div>
             <div className="text-sm text-muted-foreground">
               Application Complete
@@ -235,7 +233,7 @@ export default function ThankYouPage() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-mono font-bold text-primary mb-2">
-                SMF-{profileId?.slice(-8).toUpperCase()}
+                SM-{profileId?.slice(-8).toUpperCase()}
               </div>
               <p className="text-muted-foreground">
                 Please save this reference number for your records

@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { BuildingOffice2Icon, CurrencyDollarIcon, ClockIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import logoPath from "@assets/logo2_1755142608094.png";
 
 export default function LandingPage() {
   const [, setLocation] = useLocation();
@@ -17,10 +18,7 @@ export default function LandingPage() {
         <div className="smf-container">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">S</span>
-              </div>
-              <span className="text-xl font-bold text-primary">SMF</span>
+              <img src={logoPath} alt="selfmade" className="h-8" />
             </div>
             <div className="text-sm text-muted-foreground">
               Embedded Supply Chain Finance
@@ -33,7 +31,7 @@ export default function LandingPage() {
       <section className="py-20">
         <div className="smf-container text-center">
           <h1 className="smf-title mb-6">
-            Welcome to SMF ESCF Portal
+            Welcome to selfmade ESCF Portal
           </h1>
           <p className="smf-subtitle mb-8 max-w-3xl mx-auto">
             Streamline your supply chain financing with our embedded solution. 

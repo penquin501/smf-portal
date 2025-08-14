@@ -9,6 +9,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeftIcon, DocumentIcon, CheckCircleIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import type { BusinessDocument } from "@shared/schema";
+import logoPath from "@assets/logo2_1755142608094.png";
 
 export default function BusinessDocumentsPage() {
   const { profileId } = useParams<{ profileId: string }>();
@@ -116,10 +117,7 @@ export default function BusinessDocumentsPage() {
                 Back
               </Button>
               <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">S</span>
-                </div>
-                <span className="text-xl font-bold text-primary">SMF</span>
+                <img src={logoPath} alt="selfmade" className="h-8" />
               </div>
             </div>
             <div className="text-sm text-muted-foreground">
